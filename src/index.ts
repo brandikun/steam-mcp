@@ -31,7 +31,7 @@ const getLibrarySchema = z.object({
   steam_id: z.string().optional(),
   sort: z.enum(['playtime', 'recent', 'name']).optional().default('playtime'),
   filter: z.enum(['all', 'unplayed', 'played']).optional().default('all'),
-  limit: z.number().min(1).max(200).optional().default(50)
+  limit: z.coerce.number().min(1).max(200).optional().default(50)
 });
 
 const getRecentlyPlayedSchema = z.object({
@@ -41,35 +41,35 @@ const getRecentlyPlayedSchema = z.object({
 const getWishlistSchema = z.object({
   steam_id: z.string().optional(),
   sort: z.enum(['priority', 'date_added', 'name']).optional().default('priority'),
-  limit: z.number().min(1).max(200).optional().default(50)
+  limit: z.coerce.number().min(1).max(200).optional().default(50)
 });
 
 const getAppDetailsSchema = z.object({
-  appid: z.number(),
+  appid: z.coerce.number(),
   country_code: z.string().optional().default('us')
 });
 
 const getAppReviewsSchema = z.object({
-  appid: z.number(),
+  appid: z.coerce.number(),
   filter: z.enum(['all', 'recent', 'positive', 'negative']).optional().default('all')
 });
 
 const searchGamesSchema = z.object({
   query: z.string(),
-  limit: z.number().min(1).max(20).optional().default(10)
+  limit: z.coerce.number().min(1).max(20).optional().default(10)
 });
 
 const recommendFromLibrarySchema = z.object({
   steam_id: z.string().optional(),
   tags: z.array(z.string()),
   unplayed_only: z.boolean().optional().default(true),
-  limit: z.number().min(1).max(30).optional().default(10)
+  limit: z.coerce.number().min(1).max(30).optional().default(10)
 });
 
 const discoverGamesSchema = z.object({
   tags: z.array(z.string()),
   steam_id: z.string().optional(),
-  max_results: z.number().min(1).max(50).optional().default(20),
+  max_results: z.coerce.number().min(1).max(50).optional().default(20),
   country_code: z.string().optional().default('us')
 });
 
@@ -242,9 +242,9 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
   } catch (error) {
     // Strip API keys from errors
     const rawMessage = error instanceof Error ? error.message : String(error);
-    let errorMessage = rawMessage.replace(new RegExp(apiKey, 'g'), '[REDACTED_API_KEY]');
+    let errorMessage = apiKey ? rawMessage.replaceAll(apiKey, '[REDACTED_API_KEY]') : rawMessage;
     if (defaultSteamId) {
-      errorMessage = errorMessage.replace(new RegExp(defaultSteamId, 'g'), '[REDACTED_STEAM_ID]');
+      errorMessage = errorMessage.replaceAll(defaultSteamId, '[REDACTED_STEAM_ID]');
     }
     return {
       content: [{ type: "text", text: `Error: ${errorMessage}` }],
