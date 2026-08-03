@@ -1,6 +1,6 @@
 {
   "name": "steam-user-mcp",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "MCP server for Steam — library inspection, backlog recommendations, and game wishlist. Works alongside itad-mcp and opencritic-mcp.",
   "keywords": [
     "mcp",
