@@ -28,10 +28,14 @@ class RateLimiter {
     this.tokens = Math.min(this.capacity, this.tokens + timePassed * this.refillRate);
     this.lastRefill = now;
 
-    if (this.tokens < 1) {
+    while (this.tokens < 1) {
       const waitTime = ((1 - this.tokens) / this.refillRate) * 1000;
       await new Promise(resolve => setTimeout(resolve, waitTime));
-      return this.acquire();
+      
+      const currentTime = Date.now();
+      const timePassedSince = (currentTime - this.lastRefill) / 1000;
+      this.tokens = Math.min(this.capacity, this.tokens + timePassedSince * this.refillRate);
+      this.lastRefill = currentTime;
     }
 
     this.tokens -= 1;

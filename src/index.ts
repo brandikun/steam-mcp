@@ -242,7 +242,10 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
   } catch (error) {
     // Strip API keys from errors
     const rawMessage = error instanceof Error ? error.message : String(error);
-    const errorMessage = rawMessage.replace(new RegExp(apiKey, 'g'), '[REDACTED_API_KEY]');
+    let errorMessage = rawMessage.replace(new RegExp(apiKey, 'g'), '[REDACTED_API_KEY]');
+    if (defaultSteamId) {
+      errorMessage = errorMessage.replace(new RegExp(defaultSteamId, 'g'), '[REDACTED_STEAM_ID]');
+    }
     return {
       content: [{ type: "text", text: `Error: ${errorMessage}` }],
       isError: true

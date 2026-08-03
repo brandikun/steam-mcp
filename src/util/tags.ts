@@ -43,15 +43,7 @@ export async function resolveTagIds(tagNames: string[]): Promise<{ resolved: Map
       }
     }
     
-    // Includes
-    if (!foundId) {
-      for (const [id, tagName] of map.entries()) {
-        if (tagName.toLowerCase().includes(lowerName)) {
-          foundId = id;
-          break;
-        }
-      }
-    }
+
 
     if (foundId !== undefined) {
       resolved.set(name, foundId);
