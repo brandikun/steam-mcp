@@ -1,6 +1,6 @@
 # steam-mcp
 
-MCP server for Steam — library inspection, backlog recommendations, and game discovery. Works alongside itad-mcp and opencritic-mcp.
+An [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server that connects AI assistants to the [Steam Web API](https://partner.steamgames.com/doc/webapi) and storefront services. Enables game library analysis, backlog recommendations based on mood, wishlist evaluation, and storefront searches. Works alongside `itad-mcp` and `opencritic-mcp`.
 
 [![npm version](https://img.shields.io/npm/v/steam-mcp.svg)](https://npmjs.org/package/steam-mcp)
 
@@ -22,16 +22,16 @@ User: "I want something atmospheric and chill to play tonight."
 
 ## Tools
 
-| Tool | Description | Requires API Key? |
-|---|---|---|
-| `get_library` | Retrieve the user's owned Steam game library with playtime statistics. | Yes |
-| `get_recently_played` | Games played in the last 2 weeks. | Yes |
-| `get_wishlist` | Retrieve the user's Steam wishlist to find interesting games. | Yes |
-| `get_app_details` | Full Steam Store metadata for a specific game. | No |
-| `get_app_reviews` | Steam user review sentiment for a game. | No |
-| `search_games` | Resolve a game title to a Steam AppID. | No |
-| `recommend_from_library` | Find games in the user's library that match specified tags/mood. | Yes |
-| `discover_games` | Find well-reviewed games on Steam matching specific tags that the user does NOT own. | Optional (Yes for excluding owned) |
+| Tool | Parameters | Description | Requires API Key? |
+|---|---|---|---|
+| `get_library` | `steam_id` (string, optional)<br>`sort` ("playtime" \| "recent" \| "name")<br>`filter` ("all" \| "unplayed" \| "played")<br>`limit` (number, default 50) | Retrieve the user's owned Steam game library with playtime statistics. | Yes |
+| `get_recently_played` | `steam_id` (string, optional) | Games played in the last 2 weeks. | Yes |
+| `get_wishlist` | `steam_id` (string, optional)<br>`sort` ("priority" \| "date_added" \| "name")<br>`limit` (number, default 50) | Retrieve the user's Steam wishlist to find interesting games. | Yes |
+| `get_app_details` | `appid` (number)<br>`country_code` (string, default 'us') | Full Steam Store metadata for a specific game (description, genres, categories, price, metacritic). | No |
+| `get_app_reviews` | `appid` (number)<br>`filter` ("all" \| "recent" \| "positive" \| "negative") | Steam user review sentiment for a game. | No |
+| `search_games` | `query` (string)<br>`limit` (number, default 10) | Resolve a game title to a Steam AppID. | No |
+| `recommend_from_library` | `steam_id` (string, optional)<br>`tags` (string[])<br>`unplayed_only` (boolean, default true)<br>`limit` (number, default 10) | Find games in the user's library that match specified tags/mood. | Yes |
+| `discover_games` | `tags` (string[])<br>`steam_id` (string, optional)<br>`max_results` (number, default 20)<br>`country_code` (string, default 'us') | Find well-reviewed games on Steam matching specific tags that the user does NOT own. | Optional |
 
 ## Prerequisites
 
