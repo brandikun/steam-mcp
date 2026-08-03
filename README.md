@@ -71,7 +71,7 @@ Add this to your MCP configuration JSON (`mcp_config.json`):
   "mcpServers": {
     "steam": {
       "command": "npx",
-      "args": ["-y", "steam-mcp"],
+      "args": ["-y", "steam-user-mcp"],
       "env": {
         "STEAM_API_KEY": "your_api_key_here",
         "STEAM_ID": "your_vanity_name"
@@ -121,7 +121,7 @@ For the ultimate gaming assistant, combine all three:
   "mcpServers": {
     "steam": {
       "command": "npx",
-      "args": ["-y", "steam-mcp"],
+      "args": ["-y", "steam-user-mcp"],
       "env": { "STEAM_API_KEY": "your_api_key", "STEAM_ID": "your_id" }
     },
     "itad": {
@@ -131,7 +131,8 @@ For the ultimate gaming assistant, combine all three:
     },
     "opencritic": {
       "command": "npx",
-      "args": ["-y", "opencritic-mcp"]
+      "args": ["-y", "opencritic-mcp"],
+      "env": { "RAPIDAPI_KEY": "your_rapidapi_key" }
     }
   }
 }

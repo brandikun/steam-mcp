@@ -1,7 +1,7 @@
 {
-  "name": "steam-mcp",
+  "name": "steam-user-mcp",
   "version": "1.0.0",
-  "description": "MCP server for Steam — library inspection, backlog recommendations, and game discovery. Works alongside itad-mcp and opencritic-mcp.",
+  "description": "MCP server for Steam — library inspection, backlog recommendations, and game wishlist. Works alongside itad-mcp and opencritic-mcp.",
   "keywords": [
     "mcp",
     "model-context-protocol",
@@ -19,7 +19,7 @@
   "type": "module",
   "main": "dist/index.js",
   "bin": {
-    "steam-mcp": "dist/index.js"
+    "steam-user-mcp": "dist/index.js"
   },
   "files": [
     "dist"

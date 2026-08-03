@@ -16,7 +16,7 @@ const defaultSteamId = process.env.STEAM_ID;
 
 const server = new Server(
   {
-    name: "steam-mcp",
+    name: "steam-user-mcp",
     version: "1.0.0",
     description: "Pair with itad-mcp for pricing and opencritic-mcp for critic scores."
   },
